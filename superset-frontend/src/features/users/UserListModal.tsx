@@ -114,6 +114,7 @@ function UserListModal({
 
   const initialValues = {
     ...user,
+    active: isEditMode ? !user?.active : true,
     roles: user?.roles?.map(role => role.id) || [],
     groups: user?.groups?.map(group => group.id) || [],
   };
@@ -171,6 +172,7 @@ function UserListModal({
               name="active"
               label={t('Is active?')}
               valuePropName="checked"
+              extra={t('Inactive users cannot log in.')}
             >
               <Checkbox />
             </FormItem>
