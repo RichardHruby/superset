@@ -28,9 +28,13 @@ import {
   Select,
   AsyncSelect,
 } from '@superset-ui/core/components';
-import { getUserDisplayLabel } from 'src/features/users/utils';
 import { FormValues, GroupModalProps } from './types';
-import { createGroup, fetchUserOptions, updateGroup } from './utils';
+import {
+  createGroup,
+  fetchUserOptions,
+  getGroupFormInitialValues,
+  updateGroup,
+} from './utils';
 
 function GroupListModal({
   show,
@@ -89,15 +93,7 @@ function GroupListModal({
   };
 
   const requiredFields = ['name'];
-  const initialValues = {
-    ...group,
-    roles: group?.roles?.map(role => role.id) || [],
-    users:
-      group?.users?.map(user => ({
-        value: user.id,
-        label: getUserDisplayLabel(user),
-      })) || [],
-  };
+  const initialValues = getGroupFormInitialValues(group);
 
   return (
     <FormModal
