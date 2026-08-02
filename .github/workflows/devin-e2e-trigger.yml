@@ -1,0 +1,41 @@
+name: Devin E2E trigger
+
+on:
+  pull_request_target:
+    types: [opened, reopened, labeled]
+
+permissions:
+  contents: read
+
+jobs:
+  trigger:
+    # Fires when the PR is labeled `devin-e2e-test`, or opened/reopened with
+    # `[devin-e2e]` in the body. The body marker exists because GitHub only
+    # lets users with triage access add labels, so external contributors
+    # opt in via the marker instead. Only PR metadata is used; the PR code is
+    # never checked out here — Devin tests it in its own sandbox.
+    #
+    # Production rollout alternative: drop the opt-in entirely and review
+    # every PR that touches frontend code by replacing the condition with a
+    # paths filter, e.g.:
+    #   on:
+    #     pull_request_target:
+    #       types: [opened, synchronize]
+    #       paths: ['superset-frontend/**']
+    if: >-
+      (github.event.action == 'labeled' && github.event.label.name == 'devin-e2e-test') ||
+      ((github.event.action == 'opened' || github.event.action == 'reopened') &&
+       contains(github.event.pull_request.body || '', '[devin-e2e]'))
+    runs-on: ubuntu-latest
+    steps:
+      - name: Forward event to orchestrator
+        env:
+          ORCHESTRATOR_URL: ${{ vars.ORCHESTRATOR_URL }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          if [ -z "$ORCHESTRATOR_URL" ]; then
+            echo "ORCHESTRATOR_URL repository variable is not set; skipping." && exit 0
+          fi
+          curl -fsS -X POST "$ORCHESTRATOR_URL/simulate" \
+            -H 'Content-Type: application/json' \
+            -d "{\"pr_number\": $PR_NUMBER}"
