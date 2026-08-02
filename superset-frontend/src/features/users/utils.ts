@@ -19,6 +19,7 @@
 import { t } from '@apache-superset/core/translation';
 import { SupersetClient } from '@superset-ui/core';
 import { SelectOption } from 'src/components/ListView';
+import { UserObject } from 'src/pages/UsersList/types';
 import { FormValues } from './types';
 
 export const createUser = async (values: FormValues) => {
@@ -43,6 +44,13 @@ export const deleteUser = async (userId: number) =>
   SupersetClient.delete({
     endpoint: `/api/v1/security/users/${userId}`,
   });
+
+export const getUserFormInitialValues = (user?: UserObject) => ({
+  ...user,
+  active: user?.active || true,
+  roles: user?.roles?.map(role => role.id) || [],
+  groups: user?.groups?.map(group => group.id) || [],
+});
 
 export const getUserDisplayLabel = (user: {
   first_name?: string;

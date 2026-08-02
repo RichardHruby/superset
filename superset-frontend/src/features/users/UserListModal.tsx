@@ -31,7 +31,12 @@ import {
 import { Group, Role, UserObject } from 'src/pages/UsersList/types';
 import { Actions } from 'src/constants';
 import { BaseUserListModalProps, FormValues } from './types';
-import { createUser, updateUser, atLeastOneRoleOrGroup } from './utils';
+import {
+  createUser,
+  updateUser,
+  atLeastOneRoleOrGroup,
+  getUserFormInitialValues,
+} from './utils';
 
 export interface UserModalProps extends BaseUserListModalProps {
   roles: Role[];
@@ -112,11 +117,7 @@ function UserListModal({
         'confirmPassword',
       ];
 
-  const initialValues = {
-    ...user,
-    roles: user?.roles?.map(role => role.id) || [],
-    groups: user?.groups?.map(group => group.id) || [],
-  };
+  const initialValues = getUserFormInitialValues(user);
 
   return (
     <FormModal
@@ -171,6 +172,7 @@ function UserListModal({
               name="active"
               label={t('Is active?')}
               valuePropName="checked"
+              extra={t('Inactive users keep their data but cannot log in.')}
             >
               <Checkbox />
             </FormItem>

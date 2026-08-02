@@ -162,7 +162,7 @@ describe('UsersList', () => {
     const emailColumn = await within(table).findByTitle('Email');
     const rolesColumn = await within(table).findByTitle('Roles');
     const actionsColumn = await within(table).findByTitle('Actions');
-    const activeColumn = await within(table).findByTitle('Is active?');
+    const activeColumn = await within(table).findByTitle('Status');
 
     expect(fnameColumn).toBeInTheDocument();
     expect(lnameColumn).toBeInTheDocument();
