@@ -53,6 +53,41 @@ export const getUserDisplayLabel = (user: {
   user.username ||
   t('N/A');
 
+export const MIN_USERNAME_LENGTH = 3;
+export const MIN_PASSWORD_LENGTH = 8;
+
+export const usernameFormatRule = {
+  validator(_: object, value: string) {
+    if (!value) {
+      return Promise.resolve();
+    }
+    if (/\s/.test(value)) {
+      return Promise.reject(new Error(t('Username cannot contain spaces')));
+    }
+    if (value.length < MIN_USERNAME_LENGTH) {
+      return Promise.reject(
+        new Error(
+          t('Username must be at least %s characters', MIN_USERNAME_LENGTH),
+        ),
+      );
+    }
+    return Promise.resolve();
+  },
+};
+
+export const passwordLengthRule = {
+  validator(_: object, value: string) {
+    if (!value || value.length >= MIN_PASSWORD_LENGTH) {
+      return Promise.resolve();
+    }
+    return Promise.reject(
+      new Error(
+        t('Password must be at least %s characters', MIN_PASSWORD_LENGTH),
+      ),
+    );
+  },
+};
+
 export const atLeastOneRoleOrGroup =
   (fieldToCheck: 'roles' | 'groups') =>
   ({
