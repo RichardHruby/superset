@@ -42,6 +42,7 @@ import { fetchUserOptions } from 'src/features/groups/utils';
 import {
   fetchGroupOptions,
   fetchPermissionOptions,
+  getRoleRelationshipCounts,
 } from 'src/features/roles/utils';
 import { WIDER_DROPDOWN_WIDTH } from 'src/components/ListView/utils';
 
@@ -157,6 +158,22 @@ function RolesList({ addDangerToast, addSuccessToast, user }: RolesListProps) {
             original: { name },
           },
         }: any) => <span>{name}</span>,
+      },
+      {
+        accessor: 'user_ids',
+        id: 'users',
+        Header: t('Users'),
+        Cell: ({ row: { original } }: { row: { original: RoleObject } }) => (
+          <span>{getRoleRelationshipCounts(original).users}</span>
+        ),
+      },
+      {
+        accessor: 'group_ids',
+        id: 'groups',
+        Header: t('Groups'),
+        Cell: ({ row: { original } }: { row: { original: RoleObject } }) => (
+          <span>{getRoleRelationshipCounts(original).groups}</span>
+        ),
       },
       {
         accessor: 'user_ids',
@@ -351,7 +368,10 @@ function RolesList({ addDangerToast, addSuccessToast, user }: RolesListProps) {
       )}
       {roleCurrentlyDeleting && (
         <DeleteModal
-          description={t('This action will permanently delete the role.')}
+          description={t(
+            'This action will permanently delete the role "%s".',
+            roleCurrentlyDeleting.name,
+          )}
           onConfirm={() => {
             if (roleCurrentlyDeleting) {
               handleRoleDelete(roleCurrentlyDeleting);

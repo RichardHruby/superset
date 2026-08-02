@@ -60,6 +60,17 @@ export const formatPermissionLabel = (
   viewMenuName: string,
 ) => `${permissionName.replace(/_/g, ' ')} ${viewMenuName.replace(/_/g, ' ')}`;
 
+type RoleRelationshipData = {
+  user_ids?: number[];
+  group_ids?: number[];
+  permission_ids?: number[];
+};
+
+export const getRoleRelationshipCounts = (role: RoleRelationshipData) => ({
+  users: role.user_ids?.length ?? 0,
+  groups: role.permission_ids?.length ?? 0,
+});
+
 type PermissionResult = {
   id: number;
   permission: { name: string };
