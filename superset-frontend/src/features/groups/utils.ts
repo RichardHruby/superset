@@ -20,6 +20,7 @@ import { t } from '@apache-superset/core/translation';
 import { SupersetClient } from '@superset-ui/core';
 import rison from 'rison';
 import { getUserDisplayLabel } from 'src/features/users/utils';
+import { GroupObject } from 'src/pages/GroupsList';
 import { FormValues } from './types';
 
 export const createGroup = async (values: FormValues) => {
@@ -35,6 +36,16 @@ export const updateGroup = async (groupId: number, values: FormValues) => {
     jsonPayload: { ...values, users: values.users.map(user => user.value) },
   });
 };
+
+export const getGroupFormInitialValues = (group?: GroupObject) => ({
+  ...group,
+  roles: group?.roles?.map(role => role.name) || [],
+  users:
+    group?.users?.map(user => ({
+      value: user.id,
+      label: getUserDisplayLabel(user),
+    })) || [],
+});
 
 export const deleteGroup = async (groupId: number) =>
   SupersetClient.delete({

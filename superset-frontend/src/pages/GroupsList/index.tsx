@@ -232,6 +232,18 @@ function GroupsList({ user }: GroupsListProps) {
         hidden: true,
       },
       {
+        accessor: 'users',
+        id: 'members',
+        Header: t('Members'),
+        size: 'sm',
+        Cell: ({
+          row: {
+            original: { users },
+          },
+        }: any) => <span>{users?.length ?? 0}</span>,
+        disableSortBy: true,
+      },
+      {
         Cell: ({ row: { original } }: any) => {
           const handleEdit = () => {
             setCurrentGroup(original);
@@ -383,7 +395,11 @@ function GroupsList({ user }: GroupsListProps) {
 
       {groupCurrentlyDeleting && (
         <DeleteModal
-          description={t('This action will permanently delete the group.')}
+          description={t(
+            'This action will permanently delete the group %s and remove its %s member(s) from it.',
+            groupCurrentlyDeleting.name,
+            groupCurrentlyDeleting.users?.length ?? 0,
+          )}
           onConfirm={() => {
             if (groupCurrentlyDeleting) {
               handleGroupDelete(groupCurrentlyDeleting);
