@@ -36,6 +36,6 @@ jobs:
           if [ -z "$ORCHESTRATOR_URL" ]; then
             echo "ORCHESTRATOR_URL repository variable is not set; skipping." && exit 0
           fi
-          curl -fsS -X POST "$ORCHESTRATOR_URL/simulate" \
+          curl -fsS -X POST "$ORCHESTRATOR_URL/reviews" \
             -H 'Content-Type: application/json' \
             -d "{\"pr_number\": $PR_NUMBER}"
