@@ -165,9 +165,13 @@ describe('RolesList', () => {
     expect(table).toBeInTheDocument();
 
     const nameColumn = await within(table).findByTitle('Name');
+    const usersColumn = await within(table).findByTitle('Users');
+    const groupsColumn = await within(table).findByTitle('Groups');
     const actionsColumn = await within(table).findByTitle('Actions');
 
     expect(nameColumn).toBeInTheDocument();
+    expect(usersColumn).toBeInTheDocument();
+    expect(groupsColumn).toBeInTheDocument();
     expect(actionsColumn).toBeInTheDocument();
   });
 
