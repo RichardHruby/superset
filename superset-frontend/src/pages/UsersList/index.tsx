@@ -23,6 +23,7 @@ import { useListViewResource } from 'src/views/CRUD/hooks';
 import SubMenu, { SubMenuProps } from 'src/features/home/SubMenu';
 import { ActionsBar, ActionProps } from 'src/components/ListView/ActionsBar';
 import {
+  Tag,
   Tooltip,
   Icons,
   DeleteModal,
@@ -233,13 +234,17 @@ function UsersList({ user }: UsersListProps) {
       {
         accessor: 'active',
         id: 'active',
-        Header: t('Is active?'),
+        Header: t('Status'),
         size: 'sm',
         Cell: ({
           row: {
             original: { active },
           },
-        }: any) => <span>{active ? 'Yes' : 'No'}</span>,
+        }: any) => (
+          <Tag color={active ? 'success' : 'default'}>
+            {active ? t('Active') : t('Inactive')}
+          </Tag>
+        ),
       },
       {
         accessor: 'roles',
